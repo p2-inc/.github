@@ -20,7 +20,7 @@
 
 ## 🤖 Build with AI agents
 
-[Keycloak Skills](https://github.com/p2-inc/keycloak-skills) ([launch post](https://phasetwo.io/blog/keycloak-skills-mcp-launch)) teach Claude Code, Cursor and Codex how to configure Keycloak and Phase Two: passwordless login (magic link, email OTP, passkeys), organization-restricted login, corporate SSO by email domain, social and enterprise identity providers, and cluster provisioning. They connect to our hosted MCP server, so your agent can check its work against your live deployment.
+[Keycloak Skills](https://github.com/p2-inc/keycloak-skills) ([launch post](https://phasetwo.io/blog/keycloak-skills-mcp-launch)) teach Claude Code, Cursor and Codex how to work with Keycloak and Phase Two. The `keycloak` skill configures your realm: passwordless login (magic link, email OTP, passkeys), organization-restricted login, corporate SSO by email domain, social and enterprise identity providers, IdP-initiated SSO, and cluster provisioning. The `securing-apps` skill wires Keycloak login into your own React, Angular, Vue, Next.js, mobile or backend app. The plugin connects to our hosted MCP server, so your agent can check its work against your live deployment.
 
 ```sh
 # Install the skills (connects to our hosted MCP server)
@@ -35,12 +35,17 @@ claude mcp add --transport http keycloak https://mcp.phasetwo.io/mcp
 **Multi-tenancy and SSO**
 - [Organizations](https://github.com/p2-inc/keycloak-orgs) — Single-realm multi-tenancy and role delegation via API.
 - [IdP Wizards](https://github.com/p2-inc/idp-wizard) — Identity provider setup wizards so organization admins can configure their own SSO.
+- [OAuth 2.0 IdP](https://github.com/p2-inc/keycloak-idp-oauth2) — Federate with identity providers that speak plain OAuth 2.0 rather than OpenID Connect.
 - [Admin Portal](https://github.com/p2-inc/phasetwo-admin-portal) — User self-management for their account and organizations.
 
 **Authentication**
 - [Magic Link](https://github.com/p2-inc/keycloak-magic-link) — Passwordless authentication with links sent by email, plus email OTP.
-- [Native Apps](https://github.com/p2-inc/native-apps) — Native login screens for iOS, Android, React Native and Flutter apps, without a browser or web view.
+- [Native Apps](https://github.com/p2-inc/native-apps) — Your app's own login screens for iOS, Android, React Native, Flutter and the web, with no browser sheet or redirect, while Keycloak still runs the flow.
+- [PIN](https://github.com/p2-inc/keycloak-pin) — Short numeric PIN codes as a second factor or for step-up, in the browser and in native login.
 - [Atomic Auth Flows](https://github.com/p2-inc/keycloak-atomic-auth-flows) — Config as code to safely update authentication flows.
+
+**Security**
+- [Bot Protection](https://github.com/p2-inc/keycloak-bot-protection) — CAPTCHA on every login page (Cloudflare Turnstile, reCAPTCHA, hCaptcha or ALTCHA) and throttles for the password grant and email sends, against bots and credential stuffing.
 
 **Events and email**
 - [Events](https://github.com/p2-inc/keycloak-events) — Audit logging for compliance and webhooks for user and system activity.
@@ -48,6 +53,7 @@ claude mcp add --transport http keycloak https://mcp.phasetwo.io/mcp
 
 **Look and feel**
 - [Themes](https://github.com/p2-inc/keycloak-themes) — Easy login UI and email customization, plus Admin UI additions for managing our extensions directly from Keycloak.
+- [Account Console v1](https://github.com/p2-inc/keycloak-account-v1) — Brings back the server-rendered account console that Keycloak removed in version 22.
 
 **Operations**
 - [Redis Cache](https://github.com/p2-inc/keycloak-redis-cache) — Replace Keycloak's Infinispan distributed caches with Redis or Valkey.
@@ -65,7 +71,8 @@ claude mcp add --transport http keycloak https://mcp.phasetwo.io/mcp
 
 ## 🛠️ Tools
 
-- [Java](https://github.com/p2-inc/phasetwo-java), [JS](https://github.com/p2-inc/phasetwo-js) and [Python](https://github.com/p2-inc/phasetwo-python) Phase Two API libraries.
+- [Java](https://github.com/p2-inc/phasetwo-java), [JS](https://github.com/p2-inc/phasetwo-js), [Python](https://github.com/p2-inc/phasetwo-python) and [Go](https://github.com/p2-inc/phasetwo-go) Phase Two API libraries.
+- [Keycloak admin client](https://github.com/p2-inc/keycloak-admin) — A Java Keycloak admin client built on Apache HttpClient and Jackson, with no RESTEasy dependency.
 - [Keycloak theme template](https://github.com/p2-inc/keycloak-theme-template) and [email theme template](https://github.com/p2-inc/keycloak-email-theme-template).
 - [Framework examples](https://github.com/p2-inc/examples) for securing apps.
 
